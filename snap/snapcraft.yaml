@@ -1,0 +1,42 @@
+# Generated with JReleaser 1.27.0 at 2026-12-02T01:50:42.247977042Z
+name: gherkin
+version: "0.1.1"
+summary: Commandline interface to work Gherkin documents
+description: |
+  Commandline interface to work with Gherkin documents
+
+title: Gherkin CLI
+license: MIT AND Apache-2.0 AND (GPL-2.0 WITH Classpath-exception-2.0)
+contact: https://cucumber.io/community
+issues: https://github.com/cucumber/gherkin-cli
+source-code: https://github.com/cucumber/gherkin-cli
+website: https://cucumber.io
+
+grade: stable
+confinement: strict
+base: core24
+type: app
+
+apps:
+  gherkin:
+    command: bin/gherkin
+    environment:
+      JAVA_HOME: "$SNAP/usr/lib/jvm/java-21-openjdk-${SNAP_ARCH}"
+      PATH: "$SNAP/bin:$PATH:$JAVA_HOME/bin"
+    plugs:
+      - home
+
+parts:
+  gherkin:
+    plugin: dump
+    source: https://github.com/cucumber/gherkin-cli/releases/download/v0.1.1/gherkin-0.1.1.tar.gz
+    source-checksum: sha256/4a327837feb8b8eb620e28a85592f8341dc1fe93d42296020f9ee29fd2306f80
+    stage-packages:
+      - curl
+      - openjdk-21-jre
+      - ca-certificates
+      - ca-certificates-java
+    organize:
+      'usr/lib/jvm/java-*': 'usr/lib/jvm/java'
+    prime:
+      - -usr/lib/jvm/java/lib/security/cacerts
