@@ -1,4 +1,4 @@
-# Generated with JReleaser 1.27.0 at 2026-12-07T23:05:57.306053934Z
+# Generated with JReleaser 1.27.0 at 2026-12-07T23:14:32.393451302Z
 name: gherkin
 version: "0.1.2"
 summary: Commandline interface to work Gherkin documents
@@ -30,7 +30,7 @@ parts:
   gherkin:
     plugin: dump
     source: https://github.com/cucumber/gherkin-cli/releases/download/v0.1.2/gherkin-0.1.2.tar.gz
-    source-checksum: sha256/0a3c128fcb3409aeaf8cba4e527309e95be99a270fb4616597d02df2b92873e5
+    source-checksum: sha256/04435025eec44b9194bcd247d2889a2dba59eed50f02094a74d9f2c1f6b916f5
     stage-packages:
       - curl
       - openjdk-21-jre
