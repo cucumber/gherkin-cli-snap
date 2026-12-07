@@ -17,12 +17,22 @@ confinement: strict
 base: core24
 type: app
 
+platforms:
+  amd64:
+    build-on:
+      - amd64
+    build-for:
+      - amd64
+  arm64:
+    build-on:
+      - arm64
+    build-for:
+      - arm64
+
 apps:
   gherkin:
     command: bin/gherkin
-    environment:
-      JAVA_HOME: "$SNAP/usr/lib/jvm/java-21-openjdk-${SNAP_ARCH}"
-      PATH: "$SNAP/bin:$PATH:$JAVA_HOME/bin"
+    completer: bin/gherkin_completion
     plugs:
       - home
 
@@ -31,12 +41,21 @@ parts:
     plugin: dump
     source: https://github.com/cucumber/gherkin-cli/releases/download/v0.1.2/gherkin-0.1.2.tar.gz
     source-checksum: sha256/168febdad0d70f3300ac04adec895492ac81bbeea75fe0835561fa1f3f7523f7
-    stage-packages:
-      - curl
-      - openjdk-21-jre
-      - ca-certificates
-      - ca-certificates-java
-    organize:
-      'usr/lib/jvm/java-*': 'usr/lib/jvm/java'
-    prime:
-      - -usr/lib/jvm/java/lib/security/cacerts
+    override-build: |
+      jlink \
+        --add-modules io.cucumber.gherkin.cli \
+        --launcher gherkin=io.cucumber.gherkin.cli/io.cucumber.gherkin.cli.GherkinCli \
+        --no-man-pages \
+        --no-header-files \
+        --strip-debug \
+        --module-path lib \
+        --output working-dir
+      cp -r working-dir/* $CRAFT_PART_INSTALL
+      cp bin/gherkin_completion $CRAFT_PART_INSTALL/bin
+    build-packages:
+      - openjdk-21-jdk
+
+lint:
+  ignore:
+    - library:
+        - lib/*.so
